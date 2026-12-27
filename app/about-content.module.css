@@ -1,0 +1,57 @@
+.about {
+  --about-gap: clamp(10px, 1.9vh, 18px);
+  display: grid;
+  gap: var(--about-gap);
+  min-width: 0;
+  color: #f3f5ff;
+}
+.heading { animation: enter .32s ease-out both; }
+.title { display: flex; align-items: center; gap: 12px; position: relative; }
+.title > svg { width: 34px; height: 34px; flex: none; color: #f6cb98; }
+.title .sparkle { align-self: flex-start; color: #f6cb98; font-size: 15px; animation: glint 8s 2s ease-in-out infinite; }
+.title h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.15; }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); align-items: center; gap: clamp(14px, 1.6vw, 22px); margin-bottom: 4px; }
+.portrait { position: relative; align-self: center; margin: 0 0 -5px; min-width: 0; animation: enter .45s .08s ease-out both; }
+.portrait img { display: block; width: 100%; height: auto; max-width: 320px; margin-inline: auto; }
+.introduction { align-self: center; border-left: 2px solid #e8bc83; padding-left: 14px; display: grid; gap: 8px; }
+.introduction p { margin: 0; color: #edf0fa; font-size: clamp(14px, 1.12vw, 17px); line-height: 1.48; }
+.principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.card { display: flex; flex-direction: column; align-items: center; align-self: stretch; min-width: 0; margin: 0; padding: 11px 10px; text-align: center; border: 1px solid #92a4d136; border-radius: 14px; background: #2331507a; animation: enter .35s ease-out both; transition: transform .2s ease, border-color .2s ease; }
+.card > svg { width: 34px; height: 34px; color: #f6cb98; margin-bottom: 6px; transition: filter .2s ease; }
+.card:nth-child(1) > svg { color: #e7d8ca; }
+.card:nth-child(4) > svg { color: #adbdf8; }
+.card h3 { margin: 0 0 4px; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.25; font-weight: 700; }
+.card p { font-size: clamp(13px, .94vw, 14px); line-height: 1.38; color: #d7ddef; margin: 0; }
+@media (hover: hover) { .card:hover { transform: translateY(-2px); border-color: #bca47d75; } .card:hover > svg { filter: drop-shadow(0 0 5px #f6cb9860); } }
+.quote { display: grid; grid-template-columns: 46px minmax(0, 1fr) 100px; align-items: center; gap: 10px; min-height: 80px; margin: 0; padding: 6px 12px; border: 1px solid #92a4d14d; border-radius: 14px; background: #283756a1; animation: enter .35s .36s ease-out both; }
+.quote p { margin: 0; font-size: clamp(14px, 1.04vw, 16px); line-height: 1.4; color: #f6eddf; font-style: italic; }
+.plant { width: 46px; height: 50px; }
+.leaves { transform-box: fill-box; transform-origin: center bottom; animation: sway 7s ease-in-out infinite; }
+.cat { display: block; position: relative; width: 100px; height: 66px; overflow: hidden; }
+.cat img { width: 160px; max-width: none; height: auto; display: block; position: absolute; left: -30px; bottom: -9px; transform-origin: bottom center; animation: breathing 4s ease-in-out infinite; }
+.sleep { position: absolute; right: 3px; top: 0; font: 500 15px/1 var(--font-pixel); color: #f6cb98; animation: glint 4s ease-in-out infinite; }
+@keyframes enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes breathing { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.035); } }
+@keyframes sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(3deg); } }
+@keyframes glint { 0%, 70%, 100% { opacity: .35; } 80%, 90% { opacity: 1; } }
+@media (max-width: 960px) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 961px) and (max-height: 820px) {
+  .portrait img { max-width: min(320px, 38dvh); }
+}
+@media (min-width: 961px) and (max-height: 700px) {
+  .about { --about-gap: 9px; }
+  .portrait img { max-width: min(280px, 34dvh); }
+  .card { padding: 8px 8px; }
+  .card > svg { width: 28px; height: 28px; margin-bottom: 4px; }
+  .quote { gap: 8px; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .portrait { grid-row: 2; }
+  .portrait img { max-width: 220px; }
+  .introduction { grid-row: 1; padding-left: 12px; }
+  .quote { grid-template-columns: 40px minmax(0, 1fr); }
+  .plant { width: 40px; }
+  .cat { grid-column: 2; justify-self: end; margin-top: -6px; }
+}
+@media (prefers-reduced-motion: reduce) { .heading, .portrait, .card, .quote, .leaves, .cat img, .sleep, .title .sparkle { animation: none; } .card, .card > svg { transition: none; } .card:hover { transform: none; } }
